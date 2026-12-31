@@ -19,7 +19,7 @@ BASE = S["base_url"]
 SITE_PATH = "/" + BASE.split("://",1)[1].split("/",1)[1]  # "/" on the custom domain
 TODAY = date.today().isoformat()
 DRAFT = "--draft" in sys.argv
-PRIVACY_DATE = "2026-10-24"  # change only when the privacy text changes
+PRIVACY_DATE = "2026-12-31"  # change only when the privacy text changes
 TERMS_DATE = "2026-12-31"    # change only when the terms text changes
 if not S["legal_address"] and not DRAFT:
     sys.exit("build.py: legal_address missing in site.json (Impressum § 5 DDG) -- refusing to build")
@@ -228,7 +228,7 @@ def impressum():
 <h2>Angaben gemäß § 5 DDG</h2>
 <p>{n}<br>{addr_html()}</p>
 <h2>Kontakt</h2>
-<p>E-Mail: <a href="mailto:{m}">{m}</a></p>
+<p>E-Mail: <a href="mailto:{m}">{m}</a><br>Instagram (Direktnachricht): <a href="{L['instagram']}" rel="noopener">@etat1st1</a></p>
 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
 <p>{n}, Anschrift wie oben</p>
 <h2>Verbraucherstreitbeilegung</h2>
@@ -252,8 +252,8 @@ def privacy_en():
 <p>This website sets no cookies, uses no analytics or tracking tools, loads no external fonts and embeds no third-party players. All images and files are served from the same host.</p>
 <h2>4. Links to streaming services and social networks</h2>
 <p>Links to Spotify, Apple Music, YouTube, Amazon Music, Deezer, TIDAL, Instagram and HyperFollow (DistroKid) are plain links. No data is transmitted to these services until you click a link; after that, the privacy policy of the respective service applies.</p>
-<h2>5. Contact by e-mail</h2>
-<p>If you write to us, we use your e-mail address and message only to answer you (Art. 6(1)(b) and (f) GDPR) and delete them once they are no longer needed, unless statutory retention periods apply.</p>
+<h2>5. Contact by e-mail or Instagram</h2>
+<p>If you write to us, we use your contact details (e-mail address or Instagram profile) and message only to answer you (Art. 6(1)(b) and (f) GDPR) and delete them once they are no longer needed, unless statutory retention periods apply. Messages sent via Instagram are also processed by Meta Platforms Ireland Ltd. under its own privacy policy. If you prefer to avoid this, please write by e-mail.</p>
 <h2>6. Etatisti Autoloop (Google API use)</h2>
 <p>Etatisti Autoloop is a private tool used only by its owner to upload videos to the owner's own Etatisti YouTube channel. It is not offered to the public and has no other users.</p>
 <ul>
@@ -279,8 +279,8 @@ def privacy_de():
 <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge, lädt keine externen Schriftarten und bindet keine Player Dritter ein. Alle Bilder und Dateien werden vom selben Server ausgeliefert.</p>
 <h2>4. Links zu Streaming-Diensten und sozialen Netzwerken</h2>
 <p>Links zu Spotify, Apple Music, YouTube, Amazon Music, Deezer, TIDAL, Instagram und HyperFollow (DistroKid) sind einfache Links. Erst wenn Sie einen Link anklicken, werden Daten an den jeweiligen Dienst übertragen; ab dann gilt dessen Datenschutzerklärung.</p>
-<h2>5. Kontakt per E-Mail</h2>
-<p>Wenn Sie uns schreiben, verwenden wir Ihre E-Mail-Adresse und Nachricht ausschließlich zur Beantwortung (Art. 6 Abs. 1 lit. b und f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind, soweit keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<h2>5. Kontakt per E-Mail oder Instagram</h2>
+<p>Wenn Sie uns schreiben, verwenden wir Ihre Kontaktdaten (E-Mail-Adresse oder Instagram-Profil) und Nachricht ausschließlich zur Beantwortung (Art. 6 Abs. 1 lit. b und f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind, soweit keine gesetzlichen Aufbewahrungspflichten bestehen. Nachrichten über Instagram verarbeitet auch die Meta Platforms Ireland Ltd. nach ihrer eigenen Datenschutzerklärung. Wer das vermeiden möchte, schreibt uns bitte per E-Mail.</p>
 <h2>6. Etatisti Autoloop (Nutzung von Google-APIs)</h2>
 <p>Etatisti Autoloop ist ein privates Werkzeug, das ausschließlich vom Inhaber genutzt wird, um Videos auf den eigenen YouTube-Kanal Etatisti hochzuladen. Es wird nicht öffentlich angeboten und hat keine weiteren Nutzer. Die App fordert nur den Google-OAuth-Bereich <code>youtube.upload</code> für den eigenen Kanal an; das Token wird ausschließlich auf dem privaten Server des Inhabers gespeichert und nicht an Dritte weitergegeben. Der Zugriff kann jederzeit unter <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a> widerrufen werden. Die Nutzung von Informationen aus Google-APIs erfolgt gemäß der <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a> einschließlich der Limited-Use-Anforderungen.</p>
 <h2>7. Ihre Rechte</h2>
